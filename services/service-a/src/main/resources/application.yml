@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: service-a
+
+server:
+  port: 9080
+
+service-b:
+  base-url: ${SERVICE_B_BASE_URL:http://localhost:9081}
+
+heartbeat:
+  delay-ms: ${HEARTBEAT_DELAY_MS:10000}
+  initial-delay-ms: ${HEARTBEAT_INITIAL_DELAY_MS:5000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO

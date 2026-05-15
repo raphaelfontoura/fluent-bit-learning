@@ -1,0 +1,71 @@
+services:
+  service-b:
+    build:
+      context: ./services/service-b
+    container_name: service-b
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    ports:
+      - "18081:9081"
+    restart: unless-stopped
+
+  service-a:
+    build:
+      context: ./services/service-a
+    container_name: service-a
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVICE_B_BASE_URL: http://service-b:9081
+    depends_on:
+      - service-b
+    ports:
+      - "18080:9080"
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:2.9.8
+    container_name: loki
+    command: -config.file=/etc/loki/loki-config.yaml
+    ports:
+      - "13100:3100"
+    volumes:
+      - ./observability/loki/loki-config.yaml:/etc/loki/loki-config.yaml:ro
+      - loki-data:/loki
+    restart: unless-stopped
+
+  fluent-bit:
+    image: fluent/fluent-bit:3.0
+    container_name: fluent-bit
+    depends_on:
+      - loki
+      - service-a
+      - service-b
+    ports:
+      - "12020:2020"
+    volumes:
+      - ./observability/fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+      - ./observability/fluent-bit/parsers.conf:/fluent-bit/etc/parsers.conf:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - fluent-bit-state:/fluent-bit/state
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: grafana
+    depends_on:
+      - loki
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "13000:3000"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  loki-data:
+  grafana-data:
+  fluent-bit-state:

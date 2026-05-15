@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: service-b
+
+server:
+  port: 9081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    root: INFO

@@ -1,0 +1,8 @@
+com/example/servicea/ServiceBClient.class
+com/example/servicea/TracingInterceptor.class
+com/example/servicea/ServiceBClient$1.class
+com/example/servicea/HeartbeatScheduler.class
+com/example/servicea/ServiceAApplication.class
+com/example/servicea/WebConfig.class
+com/example/servicea/TracingClientInterceptor.class
+com/example/servicea/ProxyController.class
