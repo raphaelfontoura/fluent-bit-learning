@@ -14,3 +14,5 @@ management:
 logging:
   level:
     root: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p ${PID:- } --- [%15.15t] %-40.40logger{39} : [app=service-b, traceId=%X{traceId:-}, spanId=%X{spanId:-}] %m%n%wEx"
