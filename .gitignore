@@ -1,0 +1,26 @@
+# Maven
+**/target/
+**/logs/
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+*.tmp
+*.swp
+*.swo
+
+# Docker
+**/.env
+
+# Outros
+skills-lock.json
